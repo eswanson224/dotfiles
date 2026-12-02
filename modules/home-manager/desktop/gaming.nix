@@ -5,7 +5,12 @@
     r2modman
   ];
 
-  programs.nix-osu-lazer.enable = true;
+  programs.nix-osu-lazer = {
+    enable = true;
+    # Hold GameMode for the whole osu! session (programs.gamemode is enabled
+    # in the NixOS desktop profile on every host).
+    package = pkgs.nix-osu-lazer.override { requestGamemode = true; };
+  };
 
   catppuccin.mangohud.enable = false;
   programs.mangohud = {

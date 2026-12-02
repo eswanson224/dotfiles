@@ -32,6 +32,19 @@ in
     enable32Bit = true;
   };
 
+  # While a game holds GameMode, pin the RX 9070 XT to its highest DPM level.
+  # Under light loads like osu! the default "auto" level swings core and memory
+  # clocks mid-play, causing frame hitches that FPS counters average away.
+  # GameMode restores "auto" when the game exits.
+  programs.gamemode.settings.gpu = {
+    apply_gpu_optimisations = "accept-responsibility";
+    # DRM card index (/sys/class/drm/cardN), not a stable identifier. The
+    # 9070 XT (PCI 0000:03:00.0) is card1; the Ryzen iGPU is card0. Check
+    # /dev/dri/by-path if the iGPU is disabled or another GPU is added.
+    gpu_device = 1;
+    amd_performance_level = "high";
+  };
+
   nix = {
     settings = {
       trusted-users = [
