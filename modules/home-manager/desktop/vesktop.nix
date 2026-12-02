@@ -25,8 +25,8 @@
             enabled = true;
             regexRules = [
               {
-                find = "(?<=https:\/\/)x(?=.com\/.+)";
-                replace = "fixupx";
+                find = "(https:\\/\\/)x\\.com([^?]*)(?:\\?[^ ]*)?";
+                replace = "$1fixupx.com$2";
                 onlyIfIncludes = "";
               }
             ];
