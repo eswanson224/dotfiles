@@ -10,6 +10,7 @@ in
     ../../modules/nixos/profiles/kde
     ./hardware-configuration.nix
     ./samba.nix
+    ./wireguard.nix
     ./packages.nix
   ];
 
