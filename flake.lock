@@ -227,11 +227,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794955647,
-        "narHash": "sha256-hCm4k/wO+Oxprft6xLDsUBAbeye9Kbymu93yFdYRAiA=",
+        "lastModified": 1797395540,
+        "narHash": "sha256-/1tyeNvlqf3ozDRz6bg/JuUB61IELhTVLsOML8ydKZg=",
         "owner": "eswanson224",
         "repo": "nix-osu-lazer",
-        "rev": "004eb71857deabccdf871287e8160dc0c45b4512",
+        "rev": "9101c0214289d4d005eb58970fa4f0eb30cf21f2",
         "type": "github"
       },
       "original": {
