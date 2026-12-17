@@ -77,7 +77,7 @@ in
     sshPublicKeys.moshi
   ];
 
-  networking.hostName = "teacherbearcat";
+  networking.hostName = "courier";
 
   services.xserver.autorun = false;
   services.xserver.displayManager.lightdm.enable = false;

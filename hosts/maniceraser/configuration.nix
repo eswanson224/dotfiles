@@ -15,7 +15,7 @@ in
   ];
 
   users.users.erik.openssh.authorizedKeys.keys = [
-    sshPublicKeys.teacherbearcat
+    sshPublicKeys.courier
     sshPublicKeys.moshi
   ];
 

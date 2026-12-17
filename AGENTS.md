@@ -5,7 +5,7 @@
 This is a personal NixOS and Home Manager flake. Each NixOS configuration
 attribute matches the machine's `networking.hostName`:
 
-- `teacherbearcat`: Lenovo Legion laptop.
+- `courier`: Lenovo Legion laptop.
 - `maniceraser`: desktop PC.
 
 ## Engineering standard
@@ -76,7 +76,7 @@ attribute matches the machine's `networking.hostName`:
 
 ## Repository layout
 
-- `hosts/teacherbearcat/` contains laptop-specific configuration, including
+- `hosts/courier/` contains laptop-specific configuration, including
   `configuration.nix`, `hardware-configuration.nix`, `home.nix`, `mounts.nix`,
   and `packages.nix`.
 - `hosts/maniceraser/` contains desktop-specific configuration. Generate its

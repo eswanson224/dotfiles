@@ -93,9 +93,9 @@
           homeConfiguration = ./hosts/maniceraser/home.nix;
         };
 
-        teacherbearcat = mkNixosConfiguration {
-          hostConfiguration = ./hosts/teacherbearcat/configuration.nix;
-          homeConfiguration = ./hosts/teacherbearcat/home.nix;
+        courier = mkNixosConfiguration {
+          hostConfiguration = ./hosts/courier/configuration.nix;
+          homeConfiguration = ./hosts/courier/home.nix;
           niriEnabled = true;
           extraModules = [
             nixos-hardware.nixosModules.lenovo-legion-16ach6h-hybrid
