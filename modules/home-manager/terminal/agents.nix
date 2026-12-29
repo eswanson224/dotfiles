@@ -7,6 +7,10 @@ let
   '';
 in
 {
+  # herdr-core (`hc`) is the runtime the Herdr mobile app connects to over SSH;
+  # the Herdr TUI (programs.herdr) runs a separate server the app cannot use.
+  home.packages = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core ];
+
   home.file = {
     ".claude/statusline-command.sh" = {
       source = ./claude-statusline.sh;

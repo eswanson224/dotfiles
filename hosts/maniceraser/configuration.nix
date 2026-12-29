@@ -17,6 +17,7 @@ in
   users.users.erik.openssh.authorizedKeys.keys = [
     sshPublicKeys.courier
     sshPublicKeys.moshi
+    sshPublicKeys.herdr-mobile
   ];
 
   networking.hostName = "maniceraser";
