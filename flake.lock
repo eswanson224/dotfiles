@@ -142,6 +142,26 @@
         "type": "github"
       }
     },
+    "lazer-tracking": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798465380,
+        "narHash": "sha256-JUpPs4H+I8JPjJfocjiLRBivwhMP7SF4xlpA8JFyWJY=",
+        "owner": "rszyma",
+        "repo": "lazer-tracking",
+        "rev": "21fd0aa5732ad2b0836c7192f5533e4628a2925d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rszyma",
+        "repo": "lazer-tracking",
+        "type": "github"
+      }
+    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -217,26 +237,6 @@
       "original": {
         "owner": "niri-wm",
         "repo": "niri",
-        "type": "github"
-      }
-    },
-    "nix-osu-lazer": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797395540,
-        "narHash": "sha256-/1tyeNvlqf3ozDRz6bg/JuUB61IELhTVLsOML8ydKZg=",
-        "owner": "eswanson224",
-        "repo": "nix-osu-lazer",
-        "rev": "9101c0214289d4d005eb58970fa4f0eb30cf21f2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "eswanson224",
-        "repo": "nix-osu-lazer",
         "type": "github"
       }
     },
@@ -389,9 +389,9 @@
       "inputs": {
         "catppuccin": "catppuccin",
         "home-manager": "home-manager",
+        "lazer-tracking": "lazer-tracking",
         "llm-agents": "llm-agents",
         "niri-flake": "niri-flake",
-        "nix-osu-lazer": "nix-osu-lazer",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_5",
         "nur": "nur",

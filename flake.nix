@@ -18,8 +18,10 @@
     catppuccin.url = "github:catppuccin/nix";
     # nix-gaming.url = "github:fufexan/nix-gaming";
     # nix-gaming.url = "github:eswanson224/nix-gaming";
-    nix-osu-lazer.url = "github:eswanson224/nix-osu-lazer";
-    nix-osu-lazer.inputs.nixpkgs.follows = "nixpkgs";
+    lazer-tracking = {
+      url = "github:rszyma/lazer-tracking";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     xremap = {
       url = "github:xremap/nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,7 +42,6 @@
       catppuccin,
       niri-flake,
       treefmt-nix,
-      nix-osu-lazer,
       ...
     }@inputs:
     let
@@ -60,18 +61,12 @@
           specialArgs = { inherit inputs niriEnabled; };
           modules = [
             hostConfiguration
-            {
-              nixpkgs.overlays = [
-                nix-osu-lazer.overlays.default
-              ];
-            }
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "bak";
               home-manager.extraSpecialArgs = { inherit inputs niriEnabled; };
-              home-manager.sharedModules = [ nix-osu-lazer.homeModules.nix-osu-lazer ];
               home-manager.users.erik.imports = [
                 homeConfiguration
                 catppuccin.homeModules.catppuccin
