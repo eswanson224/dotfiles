@@ -1,16 +1,45 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
+let
+  osuLazer = inputs.lazer-tracking.packages.${pkgs.stdenv.hostPlatform.system}.lazer;
+
+  osuLauncher = pkgs.writeShellApplication {
+    name = "osu!";
+    runtimeInputs = [ pkgs.gamemode ];
+    text = ''
+      export SDL_VIDEODRIVER="''${SDL_VIDEODRIVER:-wayland}"
+      export OSU_TEMP_TESTING_BASS_CONFIG_DEV_PERIOD="''${OSU_TEMP_TESTING_BASS_CONFIG_DEV_PERIOD:--128}"
+      export OSU_EXTERNAL_UPDATE_PROVIDER=1
+
+      # Register this PID with gamemoded before exec so GameMode stays active
+      # for the whole osu! session without LD_PRELOAD crossing the AppImage FHS.
+      gamemoded -r"$$" >/dev/null 2>&1 || true
+
+      exec "${osuLazer}/bin/osu!" "$@"
+    '';
+  };
+
+  osuLazerWrapped = pkgs.symlinkJoin {
+    name = "osu-lazer-${osuLazer.version}";
+    paths = [ osuLazer ];
+    postBuild = ''
+      rm -rf "$out/bin"
+      mkdir -p "$out/bin"
+      ln -s "${osuLauncher}/bin/osu!" "$out/bin/osu!"
+    '';
+    inherit (osuLazer) meta;
+  };
+in
 {
   home.packages = with pkgs; [
     r2modman
+    osuLazerWrapped
   ];
-
-  programs.nix-osu-lazer = {
-    enable = true;
-    # Hold GameMode for the whole osu! session (programs.gamemode is enabled
-    # in the NixOS desktop profile on every host).
-    package = pkgs.nix-osu-lazer.override { requestGamemode = true; };
-  };
 
   catppuccin.mangohud.enable = false;
   programs.mangohud = {
