@@ -1,12 +1,19 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }:
 
 let
-  osuLazer = inputs.lazer-tracking.packages.${pkgs.stdenv.hostPlatform.system}.lazer;
+  osuLazerVersion = "2026.1231.0-lazer";
+
+  osuLazer = pkgs.osu-lazer-bin.overrideAttrs {
+    version = osuLazerVersion;
+    src = pkgs.fetchurl {
+      url = "https://github.com/ppy/osu/releases/download/${osuLazerVersion}/osu.AppImage";
+      hash = "sha256-EB1/zxVEW+QDMAZkyeWyfSmFga0vTNkjmZRFNjc04No=";
+    };
+  };
 
   osuLauncher = pkgs.writeShellApplication {
     name = "osu!";
