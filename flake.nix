@@ -18,10 +18,6 @@
     catppuccin.url = "github:catppuccin/nix";
     # nix-gaming.url = "github:fufexan/nix-gaming";
     # nix-gaming.url = "github:eswanson224/nix-gaming";
-    lazer-tracking = {
-      url = "github:rszyma/lazer-tracking";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     xremap = {
       url = "github:xremap/nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
